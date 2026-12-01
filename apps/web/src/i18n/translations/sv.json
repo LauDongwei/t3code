@@ -13238,5 +13238,12 @@
   "9a0d4e2bbb72187d": "Tryck på blanksteg eller Retur för att plocka upp ett block. Flytta det med piltangenterna, släpp det med blanksteg eller Retur och avbryt med Escape.",
   "e4ed2fe1630d8098": "{item} är över {target}.",
   "b0fd34adb523d69c": "{item} släpptes vid {target}.",
-  "f8dbc1bf18416476": "{item} är tillbaka på sin plats."
+  "f8dbc1bf18416476": "{item} är tillbaka på sin plats.",
+  "c1700c5e72d4cdd8": "CLI-ingångssökväg",
+  "c7e39cd5e9571ea0": "Konfigurationskatalog",
+  "0ce95709500b6b82": "Sökväg till CodeBuddy / WorkBuddy CLI-körbara filen (eller Node.js-körbara filen när CLI-ingångssökvägen är angiven).",
+  "2bd3b0c6a6236f71": "Valfri sökväg till codebuddy-lite-wb.mjs (eller liknande JS-startfil) vid start via Node.js.",
+  "ef2f09254d576d2b": "Valfri konfigurationskatalog för WorkBuddy/CodeBuddy (~/.workbuddy-ai eller ~/.codebuddy) för modeller, sessioner och minne.",
+  "ca0eb06aa2345557": "Ytterligare CLI-argument som skickas till WorkBuddy stream-json-sessionen.",
+  "da6419a601c19c76": "Sökväg till Doubao CLI-körbara filen (@bytedance/doubao-cli). Startas som `doubao acp serve`."
 }

@@ -13164,5 +13164,12 @@
   "9a0d4e2bbb72187d": "블록을 집으려면 Space 또는 Enter를 누르세요. 화살표 키로 옮기고, Space 또는 Enter로 놓고, Escape로 취소합니다.",
   "e4ed2fe1630d8098": "{item}이(가) {target} 위에 있습니다.",
   "b0fd34adb523d69c": "{item}을(를) {target}에 놓았습니다.",
-  "f8dbc1bf18416476": "{item}이(가) 원래 위치로 돌아왔습니다."
+  "f8dbc1bf18416476": "{item}이(가) 원래 위치로 돌아왔습니다.",
+  "c1700c5e72d4cdd8": "CLI 진입 경로",
+  "c7e39cd5e9571ea0": "구성 디렉터리",
+  "0ce95709500b6b82": "CodeBuddy / WorkBuddy CLI 실행 파일 경로(CLI 진입 경로를 설정한 경우 Node.js 실행 파일 경로).",
+  "2bd3b0c6a6236f71": "Node.js로 실행할 때 codebuddy-lite-wb.mjs(또는 유사한 JS 진입점)의 선택적 경로입니다.",
+  "ef2f09254d576d2b": "모델, 세션 및 메모리에 사용할 선택적 WorkBuddy/CodeBuddy 구성 디렉터리(~/.workbuddy-ai 또는 ~/.codebuddy)입니다.",
+  "ca0eb06aa2345557": "WorkBuddy stream-json 세션에 전달할 추가 CLI 인수입니다.",
+  "da6419a601c19c76": "Doubao CLI 실행 파일(@bytedance/doubao-cli) 경로입니다. `doubao acp serve`로 실행됩니다."
 }

@@ -133,6 +133,22 @@ export const DESCRIPTOR_PRESETS_BY_KIND: Partial<
       ],
     },
   ],
+  [ProviderDriverKind.make("workbuddy")]: [
+    {
+      id: "reasoningEffort",
+      label: msg("Reasoning", { $context: "model option name" }),
+      type: "select",
+      choices: EFFORT_CHOICES,
+    },
+  ],
+  [ProviderDriverKind.make("doubao")]: [
+    {
+      id: "effort",
+      label: msg("Reasoning", { $context: "model option name" }),
+      type: "select",
+      choices: EFFORT_CHOICES,
+    },
+  ],
 };
 
 let nextKey = 0;

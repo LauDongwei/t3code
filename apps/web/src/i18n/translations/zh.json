@@ -13245,5 +13245,12 @@
   "9a0d4e2bbb72187d": "要拿起区块，请按空格键或回车键。用方向键移动，按空格键或回车键放下，按 Esc 取消。",
   "e4ed2fe1630d8098": "{item} 位于 {target} 上方。",
   "b0fd34adb523d69c": "已将 {item} 放到 {target}。",
-  "f8dbc1bf18416476": "{item} 已回到原位。"
+  "f8dbc1bf18416476": "{item} 已回到原位。",
+  "c1700c5e72d4cdd8": "CLI 入口路径",
+  "c7e39cd5e9571ea0": "配置目录",
+  "0ce95709500b6b82": "CodeBuddy / WorkBuddy CLI 可执行文件路径（设置 CLI 入口路径时则为 Node.js 可执行文件路径）。",
+  "2bd3b0c6a6236f71": "通过 Node.js 启动时可选的 codebuddy-lite-wb.mjs（或类似 JS 入口文件）路径。",
+  "ef2f09254d576d2b": "可选的 WorkBuddy/CodeBuddy 配置目录（~/.workbuddy-ai 或 ~/.codebuddy），用于加载模型、历史会话和持久化记忆。",
+  "ca0eb06aa2345557": "启动 WorkBuddy stream-json 会话时传入的额外 CLI 参数。",
+  "da6419a601c19c76": "豆包 CLI 可执行文件路径（@bytedance/doubao-cli），会以 `doubao acp serve` 启动。"
 }

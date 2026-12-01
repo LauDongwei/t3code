@@ -13239,5 +13239,12 @@
   "9a0d4e2bbb72187d": "Aby podnieść blok, naciśnij Spację lub Enter. Przesuwaj go strzałkami, upuść Spacją lub Enterem, a anuluj Escape.",
   "e4ed2fe1630d8098": "{item} jest nad {target}.",
   "b0fd34adb523d69c": "Upuszczono {item} na {target}.",
-  "f8dbc1bf18416476": "{item} wrócił na swoje miejsce."
+  "f8dbc1bf18416476": "{item} wrócił na swoje miejsce.",
+  "c1700c5e72d4cdd8": "Ścieżka wejściowa CLI",
+  "c7e39cd5e9571ea0": "Katalog konfiguracji",
+  "0ce95709500b6b82": "Ścieżka do pliku wykonywalnego CLI CodeBuddy / WorkBuddy (lub pliku wykonywalnego Node.js, gdy ustawiono ścieżkę wejściową CLI).",
+  "2bd3b0c6a6236f71": "Opcjonalna ścieżka do codebuddy-lite-wb.mjs (lub podobnego punktu wejścia JS) podczas uruchamiania przez Node.js.",
+  "ef2f09254d576d2b": "Opcjonalny katalog konfiguracji WorkBuddy/CodeBuddy (~/.workbuddy-ai lub ~/.codebuddy) dla modeli, sesji i pamięci.",
+  "ca0eb06aa2345557": "Dodatkowe argumenty CLI przekazywane do sesji stream-json WorkBuddy.",
+  "da6419a601c19c76": "Ścieżka do pliku wykonywalnego Doubao CLI (@bytedance/doubao-cli). Uruchamiane jako `doubao acp serve`."
 }

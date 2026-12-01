@@ -13167,5 +13167,12 @@
   "9a0d4e2bbb72187d": "ブロックを持ち上げるには Space または Enter を押します。矢印キーで移動し、Space または Enter で置き、Escape でキャンセルします。",
   "e4ed2fe1630d8098": "{item} は {target} の上にあります。",
   "b0fd34adb523d69c": "{item} を {target} に置きました。",
-  "f8dbc1bf18416476": "{item} は元の位置に戻りました。"
+  "f8dbc1bf18416476": "{item} は元の位置に戻りました。",
+  "c1700c5e72d4cdd8": "CLI エントリパス",
+  "c7e39cd5e9571ea0": "設定ディレクトリ",
+  "0ce95709500b6b82": "CodeBuddy / WorkBuddy CLI 実行ファイルのパス（CLI エントリパスを指定する場合は Node.js 実行ファイル）。",
+  "2bd3b0c6a6236f71": "Node.js 経由で起動する場合の codebuddy-lite-wb.mjs（または同様の JS エントリポイント）のオプションパス。",
+  "ef2f09254d576d2b": "モデル、セッション、メモリ用のオプションの WorkBuddy/CodeBuddy 設定ディレクトリ（~/.workbuddy-ai または ~/.codebuddy）。",
+  "ca0eb06aa2345557": "WorkBuddy stream-json セッションに渡す追加の CLI 引数。",
+  "da6419a601c19c76": "Doubao CLI 実行ファイル（@bytedance/doubao-cli）のパス。`doubao acp serve` として起動します。"
 }

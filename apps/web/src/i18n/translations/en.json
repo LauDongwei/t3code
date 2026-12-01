@@ -13239,5 +13239,12 @@
   "9a0d4e2bbb72187d": "To pick up a block, press Space or Enter. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.",
   "e4ed2fe1630d8098": "{item} is over {target}.",
   "b0fd34adb523d69c": "Dropped {item} at {target}.",
-  "f8dbc1bf18416476": "{item} is back in its place."
+  "f8dbc1bf18416476": "{item} is back in its place.",
+  "c1700c5e72d4cdd8": "CLI entry path",
+  "c7e39cd5e9571ea0": "Config directory",
+  "0ce95709500b6b82": "Path to the CodeBuddy / WorkBuddy CLI executable (or Node.js executable when CLI entry path is set).",
+  "2bd3b0c6a6236f71": "Optional path to codebuddy-lite-wb.mjs (or similar JS entrypoint) when launching through Node.js.",
+  "ef2f09254d576d2b": "Optional WorkBuddy/CodeBuddy config directory (~/.workbuddy-ai or ~/.codebuddy) for models, sessions, and memory.",
+  "ca0eb06aa2345557": "Additional CLI arguments passed to the WorkBuddy stream-json session.",
+  "da6419a601c19c76": "Path to the Doubao CLI executable (@bytedance/doubao-cli). Launched as `doubao acp serve`."
 }

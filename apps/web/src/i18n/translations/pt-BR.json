@@ -13231,5 +13231,12 @@
   "9a0d4e2bbb72187d": "Para pegar um bloco, pressione Espaço ou Enter. Mova-o com as setas, solte-o com Espaço ou Enter e cancele com Esc.",
   "e4ed2fe1630d8098": "{item} está sobre {target}.",
   "b0fd34adb523d69c": "{item} solto em {target}.",
-  "f8dbc1bf18416476": "{item} voltou ao seu lugar."
+  "f8dbc1bf18416476": "{item} voltou ao seu lugar.",
+  "c1700c5e72d4cdd8": "Caminho de entrada da CLI",
+  "c7e39cd5e9571ea0": "Diretório de configuração",
+  "0ce95709500b6b82": "Caminho para o executável da CLI do CodeBuddy / WorkBuddy (ou executável do Node.js quando o caminho de entrada da CLI estiver definido).",
+  "2bd3b0c6a6236f71": "Caminho opcional para codebuddy-lite-wb.mjs (ou ponto de entrada JS semelhante) ao iniciar pelo Node.js.",
+  "ef2f09254d576d2b": "Diretório de configuração opcional do WorkBuddy/CodeBuddy (~/.workbuddy-ai ou ~/.codebuddy) para modelos, sessões e memória.",
+  "ca0eb06aa2345557": "Argumentos adicionais de CLI passados para a sessão stream-json do WorkBuddy.",
+  "da6419a601c19c76": "Caminho para o executável da CLI do Doubao (@bytedance/doubao-cli). Iniciado como `doubao acp serve`."
 }

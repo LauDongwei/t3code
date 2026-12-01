@@ -13231,5 +13231,12 @@
   "9a0d4e2bbb72187d": "Drücke Leertaste oder Eingabe, um einen Block aufzunehmen. Verschiebe ihn mit den Pfeiltasten, lege ihn mit Leertaste oder Eingabe ab und brich mit Escape ab.",
   "e4ed2fe1630d8098": "{item} ist über {target}.",
   "b0fd34adb523d69c": "{item} bei {target} abgelegt.",
-  "f8dbc1bf18416476": "{item} ist wieder an seinem Platz."
+  "f8dbc1bf18416476": "{item} ist wieder an seinem Platz.",
+  "c1700c5e72d4cdd8": "CLI-Einstiegspfad",
+  "c7e39cd5e9571ea0": "Konfigurationsverzeichnis",
+  "0ce95709500b6b82": "Pfad zur ausführbaren CodeBuddy-/WorkBuddy-CLI-Datei (oder zur Node.js-Datei, wenn ein CLI-Einstiegspfad festgelegt ist).",
+  "2bd3b0c6a6236f71": "Optionaler Pfad zu codebuddy-lite-wb.mjs (oder einem ähnlichen JS-Einstiegspunkt) beim Start über Node.js.",
+  "ef2f09254d576d2b": "Optionales WorkBuddy-/CodeBuddy-Konfigurationsverzeichnis (~/.workbuddy-ai oder ~/.codebuddy) für Modelle, Sitzungen und Speicher.",
+  "ca0eb06aa2345557": "Zusätzliche CLI-Argumente für die WorkBuddy-stream-json-Sitzung.",
+  "da6419a601c19c76": "Pfad zur ausführbaren Doubao-CLI-Datei (@bytedance/doubao-cli). Wird als `doubao acp serve` gestartet."
 }
