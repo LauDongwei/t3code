@@ -125,7 +125,7 @@ if ($officialTasks) {
   throw (
     "Active official T3 scheduled task(s) detected: $names. " +
     "Official t3.exe will conflict with the Fork server on port $Port and userdata SQLite. " +
-    "Stop and disable them first: run `t3 service stop --base-dir `"$resolvedBaseDir`"` and `Disable-ScheduledTask -TaskName <name>`."
+    "Stop and remove/disable them first: run 't3 service uninstall --base-dir `"$resolvedBaseDir`"' or 'Stop-ScheduledTask' + 'Disable-ScheduledTask'."
   )
 }
 
