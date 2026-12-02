@@ -70,6 +70,7 @@ const makeFakeCliScript = () =>
     "    return;",
     "  }",
     '  if (msg.type === "user") {',
+    '    if (logPath) fs.appendFileSync(logPath, JSON.stringify({ userContent: msg.message?.content }) + "\\n");',
     '    send({ type: "system", subtype: "init", session_id: "native-wb-1", model: "deepseek-v4.1" });',
     '    send({ type: "stream_event", event: { type: "message_start", message: { id: "msg-1", model: "deepseek-v4.1", usage: { input_tokens: 120, output_tokens: 0 } } } });',
     '    send({ type: "stream_event", event: { type: "content_block_start", index: 0, content_block: { type: "thinking", thinking: "" } } });',
@@ -291,5 +292,184 @@ describe("WorkBuddy adapter", () => {
         NodeFS.rmSync(tempDir, { recursive: true, force: true });
       }
     }).pipe(Effect.provide(adapterTestLayer)),
+  );
+
+  it.live(
+    "delivers inline context handoff and deduplicates incremental appContext across turns",
+    () =>
+      Effect.gen(function* () {
+        const tempDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "wb-adapter-handoff-"));
+        try {
+          const scriptPath = NodePath.join(tempDir, "fake-cli.mjs");
+          const logPath = NodePath.join(tempDir, "events.log");
+          const homeDir = NodePath.join(tempDir, "wb-home");
+          NodeFS.mkdirSync(homeDir, { recursive: true });
+          NodeFS.writeFileSync(scriptPath, makeFakeCliScript(), "utf8");
+
+          const adapter = yield* makeWorkBuddyAdapterV2({
+            instanceId: ProviderInstanceId.make("workbuddy"),
+            settings: {
+              enabled: true,
+              binaryPath: process.execPath,
+              cliEntryPath: scriptPath,
+              homePath: homeDir,
+              launchArgs: "",
+              customModels: [],
+            },
+            environment: {
+              ...process.env,
+              WB_TEST_LOG: logPath,
+            },
+          });
+
+          yield* Effect.scoped(
+            Effect.gen(function* () {
+              const now = yield* DateTime.now;
+              const threadId = ThreadId.make("thread-wb-handoff");
+              const instanceId = ProviderInstanceId.make("workbuddy");
+              const modelSelection = {
+                instanceId,
+                model: "deepseek-v4.1",
+              } as const;
+              const runtimePolicy = {
+                cwd: tempDir,
+                runtimeMode: "approval-required" as const,
+                interactionMode: "default" as const,
+              };
+
+              const sessionRuntime = yield* adapter.openSession({
+                threadId,
+                providerSessionId: ProviderSessionId.make("ps-wb-handoff"),
+                modelSelection,
+                runtimePolicy,
+              });
+
+              let completedTurns = 0;
+              let turn1Done = yield* Deferred.make<void>();
+              let turn2Done = yield* Deferred.make<void>();
+              const respondedRequestIds = new Set<string>();
+
+              const consumer = yield* Stream.runForEach(sessionRuntime.events, (event) =>
+                Effect.gen(function* () {
+                  if (
+                    event.type === "runtime_request.updated" &&
+                    event.runtimeRequest.status === "pending" &&
+                    !respondedRequestIds.has(event.runtimeRequest.id)
+                  ) {
+                    respondedRequestIds.add(event.runtimeRequest.id);
+                    yield* sessionRuntime.respondToRuntimeRequest({
+                      requestId: event.runtimeRequest.id,
+                      decision: "accept",
+                    });
+                  }
+                  if (
+                    event.type === "provider_turn.updated" &&
+                    event.providerTurn.status === "completed"
+                  ) {
+                    completedTurns++;
+                    if (completedTurns === 1) yield* Deferred.succeed(turn1Done, undefined);
+                    if (completedTurns === 2) yield* Deferred.succeed(turn2Done, undefined);
+                  }
+                }),
+              ).pipe(Effect.forkChild);
+
+              const providerThread = yield* sessionRuntime.ensureThread({
+                threadId,
+                modelSelection,
+                runtimePolicy,
+              });
+
+              const handoffText =
+                "Context handoff (Claude -> WorkBuddy):\nPrevious summary\n\nContinue the fix";
+              yield* sessionRuntime.startTurn({
+                appThread: makeAppThread(threadId, instanceId, tempDir, now),
+                threadId,
+                runId: RunId.make("run-handoff-1"),
+                runOrdinal: 1,
+                providerTurnOrdinal: 1,
+                attemptId: RunAttemptId.make("attempt-handoff-1"),
+                rootNodeId: NodeId.make("node-1"),
+                providerThread,
+                message: {
+                  messageId: MessageId.make("msg-handoff-1"),
+                  createdBy: "user",
+                  creationSource: "web",
+                  text: handoffText,
+                  attachments: [],
+                },
+                inlineContextLength: "Context handoff (Claude -> WorkBuddy):\nPrevious summary\n\n"
+                  .length,
+                appContext: [
+                  {
+                    key: "workspace_note",
+                    text: "Branch feat/v2",
+                    updatedAt: "2026-12-02T00:00:00Z",
+                  },
+                ],
+                modelSelection,
+                runtimePolicy,
+              });
+
+              yield* Deferred.await(turn1Done);
+
+              yield* sessionRuntime.startTurn({
+                appThread: makeAppThread(threadId, instanceId, tempDir, now),
+                threadId,
+                runId: RunId.make("run-handoff-2"),
+                runOrdinal: 2,
+                providerTurnOrdinal: 2,
+                attemptId: RunAttemptId.make("attempt-handoff-2"),
+                rootNodeId: NodeId.make("node-1"),
+                providerThread,
+                message: {
+                  messageId: MessageId.make("msg-handoff-2"),
+                  createdBy: "user",
+                  creationSource: "web",
+                  text: "Verify the next step",
+                  attachments: [],
+                },
+                appContext: [
+                  {
+                    key: "workspace_note",
+                    text: "Branch feat/v2",
+                    updatedAt: "2026-12-02T00:00:00Z",
+                  },
+                  {
+                    key: "git_diff",
+                    text: "2 files changed",
+                  },
+                ],
+                modelSelection,
+                runtimePolicy,
+              });
+
+              yield* Deferred.await(turn2Done);
+              yield* Fiber.interrupt(consumer).pipe(Effect.ignore);
+
+              const sentUserContents = NodeFS.readFileSync(logPath, "utf8")
+                .trim()
+                .split(/\r?\n/u)
+                .map((line) => JSON.parse(line) as { userContent?: unknown })
+                .flatMap((entry) =>
+                  typeof entry.userContent === "string" ? [entry.userContent] : [],
+                );
+
+              expect(sentUserContents).toHaveLength(2);
+              expect(sentUserContents[0]).toContain(
+                '<external_workspace_note updated_at="2026-12-02T00:00:00Z">Branch feat/v2</external_workspace_note>',
+              );
+              expect(sentUserContents[0]).toContain("Context handoff (Claude -> WorkBuddy):");
+              expect(sentUserContents[0]).toContain("Continue the fix");
+              expect(sentUserContents[1]).not.toContain("<external_workspace_note");
+              expect(sentUserContents[1]).toContain(
+                "<external_git_diff>2 files changed</external_git_diff>",
+              );
+              expect(sentUserContents[1]).toContain("Verify the next step");
+            }),
+          );
+        } finally {
+          NodeFS.rmSync(tempDir, { recursive: true, force: true });
+        }
+      }).pipe(Effect.provide(adapterTestLayer)),
   );
 });

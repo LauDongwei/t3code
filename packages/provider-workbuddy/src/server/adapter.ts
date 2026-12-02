@@ -180,6 +180,23 @@ const MEMORY_MAX_CHARS = 14_000;
 const FLUSH_DELAY_MS = 50;
 const INTERRUPT_CONFIRM_MS = 10_000;
 
+type WorkBuddyAppContextEntry = NonNullable<
+  ProviderAdapter.ProviderAdapterV2TurnInput["appContext"]
+>[number];
+
+function formatWorkBuddyAppContextEntry(entry: WorkBuddyAppContextEntry): string {
+  const updatedAt = entry.updatedAt === undefined ? "" : ` updated_at="${entry.updatedAt}"`;
+  return `<external_${entry.key}${updatedAt}>${entry.text}</external_${entry.key}>`;
+}
+
+function unsentWorkBuddyAppContext(
+  appContext: ProviderAdapter.ProviderAdapterV2TurnInput["appContext"],
+  seen: ReadonlyMap<string, string>,
+): ReadonlyArray<WorkBuddyAppContextEntry> {
+  if (appContext === undefined || appContext.length === 0) return [];
+  return appContext.filter((entry) => seen.get(entry.key) !== entry.text);
+}
+
 const THINKING_TOKENS_BY_EFFORT: Readonly<Record<string, number>> = {
   minimal: 1_024,
   low: 4_000,
@@ -392,6 +409,7 @@ export const makeWorkBuddyAdapterV2 = Effect.fn("makeWorkBuddyAdapterV2")(functi
       const eventPermit = yield* Semaphore.make(1);
       const pending = new Map<RuntimeRequestId, PendingRequest>();
       const contextWindows = new Map<string, number>();
+      const sentAppContext = new Map<string, string>();
       let conn: ConnectionState | undefined;
       let epoch = 0;
       let closed = false;
@@ -702,6 +720,7 @@ export const makeWorkBuddyAdapterV2 = Effect.fn("makeWorkBuddyAdapterV2")(functi
       const dropConnection = Effect.fnUntraced(function* () {
         const current = conn;
         conn = undefined;
+        sentAppContext.clear();
         epoch++;
         if (!current) return;
         yield* current.connection.close().pipe(Effect.ignore);
@@ -1527,7 +1546,16 @@ export const makeWorkBuddyAdapterV2 = Effect.fn("makeWorkBuddyAdapterV2")(functi
             seedPrefix = `<previous_conversation>\nThis conversation continues an earlier WorkBuddy session. Treat the transcript below as prior context.\n\n${history}\n</previous_conversation>\n\n`;
           }
         }
-        const content = compact ? "/compact" : yield* buildContent(turnInput.message, seedPrefix);
+        const appContextEntries = compact
+          ? []
+          : unsentWorkBuddyAppContext(turnInput.appContext, sentAppContext);
+        const appContextPrefix =
+          appContextEntries.length > 0
+            ? `${appContextEntries.map(formatWorkBuddyAppContextEntry).join("\n\n")}\n\n`
+            : "";
+        const content = compact
+          ? "/compact"
+          : yield* buildContent(turnInput.message, `${seedPrefix}${appContextPrefix}`);
 
         const state = yield* ensureConnection(turnInput, model, effort);
         if (model) session = { ...session, model };
@@ -1602,6 +1630,9 @@ export const makeWorkBuddyAdapterV2 = Effect.fn("makeWorkBuddyAdapterV2")(functi
             return eventPermit.withPermits(1)(finish(turn, "failed", detail));
           }),
         );
+        for (const entry of appContextEntries) {
+          sentAppContext.set(entry.key, entry.text);
+        }
       });
 
       const transcriptMessages = Effect.fnUntraced(function* (
