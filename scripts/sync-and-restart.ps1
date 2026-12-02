@@ -118,7 +118,7 @@ if (-not (Test-Path -LiteralPath $serverEntry)) {
 }
 
 $officialTasks = Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object {
-  $_.TaskName -like "t3code-*" -and $_.State -ne "Disabled"
+  $_.TaskName -like "t3code-*" -and $_.TaskName -ne $TaskName -and $_.State -ne "Disabled"
 }
 if ($officialTasks) {
   $names = ($officialTasks | ForEach-Object { "$($_.TaskName) ($($_.State))" }) -join ", "
