@@ -153,8 +153,6 @@ export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, strin
   [CURSOR_DRIVER_KIND]: "auto",
   // "default" keeps Doubao's own default model; real ids come from its `model` config option.
   [DOUBAO_DRIVER_KIND]: "default",
-  // Product slug meaning the current session model, never an ACP model id.
-  [GROK_DRIVER_KIND]: "grok-build",
   [FX_DRIVER_KIND]: "default",
   // Keeps the Kiro session's current model; real models come from its `model` config option.
   [KIRO_DRIVER_KIND]: "default",
@@ -207,9 +205,9 @@ export const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderDriverKind, string>>
   [ProviderDriverKind.make("antigravity")]: "Antigravity",
   [CODEX_DRIVER_KIND]: "Codex",
   [CLAUDE_DRIVER_KIND]: "Claude",
-  [CURSOR_DRIVER_KIND]: "Cursor",
+  [CURSOR_DRIVER_KIND]: "Grok Build",
   [DOUBAO_DRIVER_KIND]: "Doubao",
-  [GROK_DRIVER_KIND]: "Grok",
+  [GROK_DRIVER_KIND]: "Grok Build (legacy ACP)",
   [FX_DRIVER_KIND]: "fx",
   [KIRO_DRIVER_KIND]: "Kiro",
   [MUSE_DRIVER_KIND]: "Muse Code",
